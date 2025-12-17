@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Online</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+     
+    .chessboard {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      width: 700px;
+      height: 650px;
+      user-select: none;
+    }
+
+    .square {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 36px;
+      cursor: pointer;
+    }
+
+    .square.light {
+      background: #b2593e;
+    }
+
+    .square.dark {
+      background: #e8c0a2;
+    }
+
+    .square.highlight {
+      outline: 3px solid yellow;
+    }
+
+    .piece.white {
+      color: white;
+      filter: drop-shadow(0 0 2px black);
+    }
+
+    .piece.black {
+      color: black;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="w-full h-screen bg-zinc-900 flex items-center justify-center">
+    <div class="chessboard"></div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="/javascript/chessGame.js"></script>
+</body>
+</html>
